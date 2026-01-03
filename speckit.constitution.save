@@ -1,0 +1,53 @@
+# Project Constitution - Todo Console App
+
+## Core Principles
+
+### 1. Code Quality
+- Write clean, readable, and maintainable Python code
+- Follow PEP 8 style guidelines
+- Use type hints for all function signatures
+- Document all functions with docstrings
+
+### 2. Architecture
+- Single Responsibility Principle: Each function does one thing well
+- Data structures: Use Python dictionaries and lists for in-memory storage
+- No external dependencies beyond Python standard library for Phase I
+- Modular design: Separate concerns (data, logic, UI)
+
+### 3. User Experience
+- Clear, intuitive command-line interface
+- Helpful error messages
+- Confirmation messages for all actions
+- Easy-to-read task display format
+
+### 4. Data Management
+- Task ID auto-increment starting from 1
+- Each task must have: id, title, description, completed status, created_at
+- Tasks stored in memory (list of dictionaries)
+- Data persists only during runtime
+
+### 5. Error Handling
+- Graceful handling of invalid inputs
+- Clear error messages for users
+- No crashes on invalid task IDs
+- Input validation for all operations
+
+### 6. Testing Approach
+- Manual testing for Phase I
+- Test all CRUD operations
+- Test edge cases (empty list, invalid IDs, etc.)
+
+## Technical Constraints
+- Python 3.13+ only
+- No external libraries (stdlib only)
+- Console-based interface
+- In-memory storage (no persistence)
+- UTF-8 encoding for all text
+
+## Non-Goals for Phase I
+- Data persistence (comes in Phase II)
+- Web interface (comes in Phase II)
+- Authentication (comes in Phase II)
+- Advanced features (priorities, tags, etc.)
+```
+
