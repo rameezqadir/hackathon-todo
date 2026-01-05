@@ -1,3 +1,9 @@
+chmod +x setup_project.sh
+```
+
+**Content for `setup_project.sh`:**
+```bash
+#!/bin/bash
 # Complete project setup script
 
 PROJECT_NAME="hackathon-todo-phase1"

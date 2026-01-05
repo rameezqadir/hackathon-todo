@@ -1,3 +1,9 @@
+chmod +x prepare_submission.sh
+```
+
+**Content for `prepare_submission.sh`:**
+```bash
+#!/bin/bash
 # Submission preparation script
 
 echo "📦 Preparing Phase I Submission"

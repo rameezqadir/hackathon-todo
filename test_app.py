@@ -1,3 +1,4 @@
+"""
 Manual testing script for Todo Console App
 [Task]: T-016
 [From]: speckit.plan §4

@@ -1,7 +1,3 @@
-"""
-Project validation script - Checks all requirements
-"""
-
 import os
 import sys
 from pathlib import Path
@@ -203,6 +199,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-```
-
-## Complete Execution Commands

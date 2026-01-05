@@ -118,7 +118,7 @@ After recording:
 ### Template 1: Fast-Paced (90 seconds)
 1. Intro (5s)
 2. Quick demo of all 5 features (40s)
-3. Show specs and code structure
+3. Show specs and code structure (20s)
 4. Show spec-to-code mapping (15s)
 5. Closing with repository (10s)
 
@@ -205,3 +205,5 @@ Before submission:
 ```
 
 Good luck with your video! 🎥
+```
+

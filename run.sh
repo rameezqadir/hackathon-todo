@@ -1,3 +1,11 @@
+chmod +x run.sh
+```
+
+**Content for `run.sh`:**
+```bash
+#!/bin/bash
+# Quick start script for Todo Console App
+
 echo "🚀 Starting Todo Console App..."
 echo ""
 
