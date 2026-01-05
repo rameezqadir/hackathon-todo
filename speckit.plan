@@ -1,0 +1,155 @@
+**Content for `speckit.plan`:**
+```markdown
+# Implementation Plan - Todo Console App
+
+## Architecture Overview
+
+### Component Structure
+```
+src/
+├── main.py           # Entry point, main loop
+├── task_manager.py   # Task CRUD operations
+├── ui.py            # User interface, input/output
+└── utils.py         # Helper functions
+```
+
+## Component Specifications
+
+### 1. Task Manager Module (`task_manager.py`)
+
+**Purpose:** Core business logic for task operations
+
+**Data Structure:**
+```python
+tasks: List[Dict[str, Any]] = []
+next_id: int = 1
+```
+
+**Functions:**
+- `add_task(title: str, description: str = "") -> Dict`
+- `get_all_tasks() -> List[Dict]`
+- `get_task_by_id(task_id: int) -> Optional[Dict]`
+- `update_task(task_id: int, title: str = None, description: str = None) -> bool`
+- `toggle_complete(task_id: int) -> bool`
+- `delete_task(task_id: int) -> bool`
+
+### 2. UI Module (`ui.py`)
+
+**Purpose:** Handle all user interactions and display
+
+**Functions:**
+- `display_menu() -> None`
+- `display_all_tasks(tasks: List[Dict]) -> None`
+- `display_single_task(task: Dict) -> None`
+- `get_user_command() -> str`
+- `get_task_input() -> Tuple[str, str]`
+- `get_task_id() -> int`
+- `confirm_action(message: str) -> bool`
+- `show_message(message: str, message_type: str = "info") -> None`
+
+### 3. Utils Module (`utils.py`)
+
+**Purpose:** Helper functions
+
+**Functions:**
+- `validate_title(title: str) -> Tuple[bool, str]`
+- `validate_description(description: str) -> Tuple[bool, str]`
+- `validate_id(task_id: str) -> Tuple[bool, int, str]`
+- `format_timestamp(dt: datetime) -> str`
+
+### 4. Main Module (`main.py`)
+
+**Purpose:** Application entry point and command routing
+
+**Flow:**
+```
+1. Display welcome message
+2. Enter main loop
+3. Show menu
+4. Get user command
+5. Route to appropriate handler
+6. Display result
+7. Repeat until exit
+```
+
+## Command Flow Diagrams
+
+### Add Task Flow
+```
+User -> "add" -> Prompt for title -> Validate -> Prompt for description
+  -> Validate -> Create task -> Display confirmation
+```
+
+### List Tasks Flow
+```
+User -> "list" -> Get all tasks -> Check if empty -> Display tasks/message
+```
+
+### Update Task Flow
+```
+User -> "update <id>" -> Validate ID -> Show current values
+  -> Prompt for new values -> Update -> Display confirmation
+```
+
+### Delete Task Flow
+```
+User -> "delete <id>" -> Validate ID -> Show task
+  -> Confirm deletion -> Delete -> Display confirmation
+```
+
+## Error Handling Strategy
+
+### Input Errors
+- Empty title: "Title cannot be empty"
+- Title too long: "Title must be 200 characters or less"
+- Description too long: "Description must be 1000 characters or less"
+- Invalid ID format: "Please enter a valid number"
+- ID not found: "Task with ID {id} not found"
+
+### System Errors
+- Unexpected errors: Log to console, continue operation
+
+## Testing Strategy
+
+### Manual Test Cases
+1. Add task with title only
+2. Add task with title and description
+3. List tasks when empty
+4. List tasks with multiple items
+5. View existing task
+6. View non-existent task
+7. Update task title
+8. Update task description
+9. Update both fields
+10. Mark task as complete
+11. Mark task as incomplete
+12. Delete task with confirmation
+13. Delete task without confirmation
+14. Test all input validations
+15. Test edge cases (max length strings)
+
+## Implementation Order
+
+### Phase 1: Core Data Operations (speckit.tasks T-001 to T-003)
+- Implement task_manager.py basic structure
+- Implement add_task
+- Implement get_all_tasks
+- Implement get_task_by_id
+
+### Phase 2: CRUD Operations (T-004 to T-007)
+- Implement update_task
+- Implement toggle_complete
+- Implement delete_task
+
+### Phase 3: Validation (T-008 to T-010)
+- Implement utils.py validators
+- Add validation to all operations
+
+### Phase 4: User Interface (T-011 to T-015)
+- Implement ui.py display functions
+- Implement ui.py input functions
+- Create main loop in main.py
+
+### Phase 5: Integration & Testing (T-016 to T-017)
+- Wire all components together
+- Manual testing of all features

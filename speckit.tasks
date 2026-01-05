@@ -1,0 +1,190 @@
+**Content for `speckit.tasks`:**
+```markdown
+# Implementation Tasks - Todo Console App
+
+## Task Breakdown
+
+### T-001: Setup Task Data Structure
+**Description:** Create the TaskManager class with in-memory storage
+**Preconditions:** None
+**Output:** task_manager.py with TaskManager class
+**Spec Reference:** speckit.specify FR-1, speckit.plan §2.1
+**Estimate:** 15 minutes
+
+**Implementation:**
+- Create TaskManager class
+- Initialize empty task list
+- Initialize ID counter
+- Add type hints
+
+### T-002: Implement Add Task
+**Description:** Create function to add new tasks
+**Preconditions:** T-001 complete
+**Output:** add_task() function in TaskManager
+**Spec Reference:** speckit.specify US-1, speckit.plan §2.1
+**Estimate:** 20 minutes
+
+**Implementation:**
+- Accept title (required) and description (optional)
+- Generate unique ID
+- Create timestamp
+- Add to task list
+- Return created task
+
+### T-003: Implement Get Tasks
+**Description:** Create functions to retrieve tasks
+**Preconditions:** T-001 complete
+**Output:** get_all_tasks() and get_task_by_id() functions
+**Spec Reference:** speckit.specify US-2, US-3
+**Estimate:** 15 minutes
+
+**Implementation:**
+- get_all_tasks(): Return copy of task list
+- get_task_by_id(): Find and return task or None
+
+### T-004: Implement Update Task
+**Description:** Create function to modify existing tasks
+**Preconditions:** T-003 complete
+**Output:** update_task() function
+**Spec Reference:** speckit.specify US-4
+**Estimate:** 20 minutes
+
+**Implementation:**
+- Find task by ID
+- Update title if provided
+- Update description if provided
+- Return success status
+
+### T-005: Implement Toggle Complete
+**Description:** Create function to toggle task completion
+**Preconditions:** T-003 complete
+**Output:** toggle_complete() function
+**Spec Reference:** speckit.specify US-5
+**Estimate:** 15 minutes
+
+**Implementation:**
+- Find task by ID
+- Toggle completed boolean
+- Return success status
+
+### T-006: Implement Delete Task
+**Description:** Create function to remove tasks
+**Preconditions:** T-003 complete
+**Output:** delete_task() function
+**Spec Reference:** speckit.specify US-6
+**Estimate:** 15 minutes
+
+**Implementation:**
+- Find task by ID
+- Remove from list
+- Return success status
+
+### T-007: Implement Input Validators
+**Description:** Create validation functions for user input
+**Preconditions:** None
+**Output:** utils.py with validation functions
+**Spec Reference:** speckit.specify FR-3
+**Estimate:** 25 minutes
+
+**Implementation:**
+- validate_title(): Check length and content
+- validate_description(): Check length
+- validate_id(): Check format and parse
+- Return (success, value/error_message) tuples
+
+### T-008: Implement Display Functions
+**Description:** Create UI display functions
+**Preconditions:** None
+**Output:** ui.py with display functions
+**Spec Reference:** speckit.specify FR-4
+**Estimate:** 30 minutes
+
+**Implementation:**
+- display_menu(): Show command options
+- display_all_tasks(): Format and show task list
+- display_single_task(): Format and show one task
+- show_message(): Display colored messages
+
+### T-009: Implement Input Functions
+**Description:** Create UI input collection functions
+**Preconditions:** T-007 complete
+**Output:** Additional functions in ui.py
+**Spec Reference:** speckit.specify FR-2
+**Estimate:** 25 minutes
+
+**Implementation:**
+- get_user_command(): Read and parse command
+- get_task_input(): Collect title and description
+- get_task_id(): Get and validate task ID
+- confirm_action(): Yes/no confirmation
+
+### T-010: Implement Main Application Loop
+**Description:** Create main.py with command routing
+**Preconditions:** T-002 to T-009 complete
+**Output:** main.py with main loop
+**Spec Reference:** speckit.plan §2.4
+**Estimate:** 30 minutes
+
+**Implementation:**
+- Initialize TaskManager
+- Create command router
+- Implement main loop
+- Handle each command type
+- Error handling wrapper
+
+### T-011: Implement Add Command Handler
+**Description:** Wire add command to UI and TaskManager
+**Preconditions:** T-010 complete
+**Output:** handle_add() in main.py
+**Spec Reference:** speckit.specify US-1
+**Estimate:** 15 minutes
+
+### T-012: Implement List/View Command Handlers
+**Description:** Wire list and view commands
+**Preconditions:** T-010 complete
+**Output:** handle_list() and handle_view() in main.py
+**Spec Reference:** speckit.specify US-2, US-3
+**Estimate:** 20 minutes
+
+### T-013: Implement Update Command Handler
+**Description:** Wire update command
+**Preconditions:** T-010 complete
+**Output:** handle_update() in main.py
+**Spec Reference:** speckit.specify US-4
+**Estimate:** 20 minutes
+
+### T-014: Implement Complete Command Handler
+**Description:** Wire complete toggle command
+**Preconditions:** T-010 complete
+**Output:** handle_complete() in main.py
+**Spec Reference:** speckit.specify US-5
+**Estimate:** 15 minutes
+
+### T-015: Implement Delete Command Handler
+**Description:** Wire delete command
+**Preconditions:** T-010 complete
+**Output:** handle_delete() in main.py
+**Spec Reference:** speckit.specify US-6
+**Estimate:** 20 minutes
+
+### T-016: Integration Testing
+**Description:** Test all features together
+**Preconditions:** T-011 to T-015 complete
+**Output:** Bug fixes and refinements
+**Spec Reference:** speckit.plan §4
+**Estimate:** 45 minutes
+
+**Test Cases:**
+- All CRUD operations
+- Edge cases
+- Input validation
+- Error messages
+
+### T-017: Documentation
+**Description:** Create README and code documentation
+**Preconditions:** T-016 complete
+**Output:** README.md, docstrings
+**Spec Reference:** Constitution §1
+**Estimate:** 30 minutes
+
+## Total Estimated Time: ~6 hours

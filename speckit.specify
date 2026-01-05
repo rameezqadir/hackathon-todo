@@ -1,0 +1,139 @@
+**Content for `speckit.specify`:**
+```markdown
+# Todo Console App - Specification
+
+## Project Overview
+A command-line todo application that allows users to manage their tasks through a simple text-based interface. All data is stored in memory during runtime.
+
+## User Stories
+
+### US-1: Add Task
+**As a** user
+**I want to** create a new task with a title and optional description
+**So that** I can remember what I need to do
+
+**Acceptance Criteria:**
+- User can add task with just a title
+- User can optionally add a description
+- System assigns a unique ID automatically
+- Task is marked as incomplete by default
+- System confirms task creation with task details
+
+### US-2: View All Tasks
+**As a** user
+**I want to** see all my tasks in a list
+**So that** I can review what needs to be done
+
+**Acceptance Criteria:**
+- Display all tasks with ID, title, status
+- Show "✓" for completed, "○" for incomplete
+- Show creation timestamp
+- Handle empty list gracefully
+- Tasks displayed in order of creation
+
+### US-3: View Single Task
+**As a** user
+**I want to** see detailed information about a specific task
+**So that** I can review its full description
+
+**Acceptance Criteria:**
+- User provides task ID
+- System shows all task details
+- Handle invalid ID gracefully
+- Display formatted output
+
+### US-4: Update Task
+**As a** user
+**I want to** modify a task's title or description
+**So that** I can correct or update task information
+
+**Acceptance Criteria:**
+- User can update title only
+- User can update description only
+- User can update both
+- System confirms update
+- Handle invalid ID gracefully
+
+### US-5: Mark Task Complete/Incomplete
+**As a** user
+**I want to** toggle a task's completion status
+**So that** I can track my progress
+
+**Acceptance Criteria:**
+- User can mark incomplete task as complete
+- User can mark complete task as incomplete
+- System shows updated status
+- Handle invalid ID gracefully
+
+### US-6: Delete Task
+**As a** user
+**I want to** remove a task from my list
+**So that** I can clean up completed or cancelled tasks
+
+**Acceptance Criteria:**
+- User provides task ID
+- System asks for confirmation
+- Task is removed permanently
+- System confirms deletion
+- Handle invalid ID gracefully
+
+## Functional Requirements
+
+### FR-1: Task Data Structure
+Each task must contain:
+- `id`: Integer (auto-incremented, starts at 1)
+- `title`: String (required, max 200 chars)
+- `description`: String (optional, max 1000 chars)
+- `completed`: Boolean (default False)
+- `created_at`: Datetime (auto-generated)
+
+### FR-2: Command Interface
+Application must support these commands:
+- `add` - Create new task
+- `list` - Show all tasks
+- `view ` - Show single task details
+- `update ` - Modify task
+- `complete ` - Toggle completion
+- `delete ` - Remove task
+- `help` - Show available commands
+- `exit` - Quit application
+
+### FR-3: Input Validation
+- Task title cannot be empty
+- Task ID must be a valid integer
+- Task ID must exist in the list
+- Title length: 1-200 characters
+- Description length: 0-1000 characters
+
+### FR-4: Display Format
+```
+[ID] Status Title
+    Description
+    Created: timestamp
+```
+
+## Non-Functional Requirements
+
+### NFR-1: Performance
+- All operations complete in < 100ms
+- Support up to 1000 tasks in memory
+
+### NFR-2: Usability
+- Clear command prompts
+- Helpful error messages
+- Consistent output formatting
+
+### NFR-3: Reliability
+- No crashes on invalid input
+- Graceful error handling
+- Input validation on all operations
+
+## Out of Scope for Phase I
+- Data persistence
+- User authentication
+- Multiple users
+- Task priorities
+- Task categories/tags
+- Due dates
+- Search functionality
+- Sort/filter options
